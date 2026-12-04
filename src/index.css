@@ -1,0 +1,106 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --wp-bg: #F3F5F7;
+  --wp-panel: #FFFFFF;
+  --wp-panel-2: #EBF0F4;
+  --wp-border: #CBD5E1;
+  --wp-text: #0F172A;
+  --wp-text-muted: #475569;
+  --wp-nominal: #0F766E;
+  --wp-nominal-bg: rgba(15, 118, 110, 0.10);
+  --wp-caution: #B45309;
+  --wp-caution-bg: rgba(180, 83, 9, 0.12);
+  --wp-critical: #B91C1C;
+  --wp-critical-bg: rgba(185, 28, 28, 0.11);
+  --wp-belief: #4F46E5;
+  --wp-belief-bg: rgba(79, 70, 229, 0.10);
+  --wp-canvas-bg: #E2E8F0;
+}
+
+.dark {
+  --wp-bg: #0B0F12;
+  --wp-panel: #11171B;
+  --wp-panel-2: #161D22;
+  --wp-border: #222B31;
+  --wp-text: #E6EDF3;
+  --wp-text-muted: #8B9AA6;
+  --wp-nominal: #2DD4BF;
+  --wp-nominal-bg: rgba(45, 212, 191, 0.12);
+  --wp-caution: #FFB020;
+  --wp-caution-bg: rgba(255, 176, 32, 0.13);
+  --wp-critical: #FF5A4F;
+  --wp-critical-bg: rgba(255, 90, 79, 0.13);
+  --wp-belief: #7C8CFF;
+  --wp-belief-bg: rgba(124, 140, 255, 0.14);
+  --wp-canvas-bg: #080B0E;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--wp-bg);
+    color: var(--wp-text);
+    font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle custom scrollbars for dense telemetry panels */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--wp-border);
+  border-radius: 3px;
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print stylesheet for Field Report */
+@media print {
+  @page {
+    margin: 0.65in;
+    size: letter;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-report {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+}

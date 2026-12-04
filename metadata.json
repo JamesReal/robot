@@ -1,0 +1,6 @@
+{
+  "name": "Waypoint — Field Operations Console",
+  "description": "Interactive multi-robot field operations console simulating an autonomous deployment with belief-map exploration, Engineer/Stakeholder translation, issue capture, diagnostics, and auto-generated field reports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
